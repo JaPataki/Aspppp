@@ -10,5 +10,6 @@ namespace BussinessLayer.Interfaces.Repository
     public interface IUserRepository :IBaseRepository<UserEntity>
     {
         Task<UserEntity?> GetEmailAsync(string emil);
+        Task<bool> LoginAsync(object email, string password);
     }
 }

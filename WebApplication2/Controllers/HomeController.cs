@@ -76,13 +76,15 @@ namespace WebApplication2.Controllers
                 Id = user.Id,
                 PublicId = user.PublicId,
                 Name = user.Name,
-                Email = user.Emil
+                Email = user.Email
             };
             return View(a);
         }
         public async Task<IActionResult> MakeUser() {
             return View(new cREATEuSERModel());
         }
+
+        
         [HttpPost]
         public async Task<IActionResult> MakeUser(cREATEuSERModel us)
         {            
@@ -90,27 +92,27 @@ namespace WebApplication2.Controllers
             var userList = await _userService.GetAllAsync();
             foreach (var user in userList) { if (ot < user.Id) { ot = user.Id; } }
             if (us == null || us.Name == "" || us.Email == "" || us.Name == null || us.Email == null)
-            { q = new UserDTO() { Name = "wh", Emil = "q@q.q", Id = ot + 1, PublicId = Guid.NewGuid() }; }
-            else { q = new UserDTO() { Name = us.Name, Emil = us.Email, Id = ot + 1, PublicId = Guid.NewGuid() }; }
+            { q = new UserDTO() { Name = "Kiki", Email = "TrinityTheTuck@lovee.com", Id = ot + 1, PublicId = Guid.NewGuid() }; }
+            else { q = new UserDTO() { Name = us.Name, Email = us.Email, Id = ot + 1, PublicId = Guid.NewGuid() }; }
             await _userService.CreateAsync(q);
             return RedirectToAction("Users");
         }
         public async Task<IActionResult> Update(Guid userPublicID) 
         {            
             var user = await _userService.GetByPublicIIdAsync(userPublicID);
-            return View(new UpdateModel() { PublicId=userPublicID,Email=user.Emil});
+            return View(new UpdateModel() { PublicId=userPublicID,Email=user.Email});
         }
         [HttpPost]
         public async Task<IActionResult> Update(UpdateModel model)
         {
             if (model == null || model.Email == "" || model.Email == null )
             {
-                model = new UpdateModel() { PublicId = model.PublicId, Email = "qq@qq.qq" };
+                model = new UpdateModel() { PublicId = model.PublicId, Email = "TrinityTheTuck@lovee.com" };
             }
             var us = await _userService.GetByPublicIIdAsync(model.PublicId);
             var n = new UserDTO() {
                 Id=us.Id,
-                Emil=model.Email,
+                Email=model.Email,
                 Name=us.Name,
                 PublicId=us.PublicId
             };
@@ -123,5 +125,29 @@ namespace WebApplication2.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+        [HttpPost]
+        public async Task<IActionResult> RegisterUser(RegisterUserModel model)
+        {
+            
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+
+            var userDto = new UserDTO
+            {
+                Name = model.Name,
+                Email = model.Email,
+                Password =model.Password
+            };
+
+            
+            await _userService.CreateAsync(userDto);
+
+            
+            return RedirectToAction("Users");
+        }
+
     }
 }

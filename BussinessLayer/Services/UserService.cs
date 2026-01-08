@@ -26,7 +26,7 @@ namespace BussinessLayer.Services
             {
                 Id = model.Id,
                 Name = model.Name,
-                Email = model.Emil,
+                Email = model.Email,
                 PublicId = model.PublicId,
             };
             await _userRepository.CreateAsync(a);
@@ -76,7 +76,7 @@ namespace BussinessLayer.Services
                     Id =user.Id,
                     PublicId = user.PublicId,
                     Name = user.Name,
-                    Emil = user.Email
+                    Email = user.Email
                 };
                 userListDTO.Add(userDTO);
             }
@@ -106,7 +106,7 @@ namespace BussinessLayer.Services
                         Id = i.Id,
                         PublicId = i.PublicId,
                         Name = i.Name,
-                        Emil = i.Email
+                        Email = i.Email
                     };
                 }
             }
@@ -119,7 +119,7 @@ namespace BussinessLayer.Services
             {
                 Id = model.Id,
                 Name = model.Name,
-                Email = model.Emil,
+                Email = model.Email,
                 PublicId = model.PublicId,
             };
             var user = await _userRepository.GetByPublicIdAsync(model.PublicId);
@@ -131,6 +131,12 @@ namespace BussinessLayer.Services
             await _userRepository.SaveChangesAsync();
             return true;
 
+
+
+        }
+        public async Task<bool> LoginAsync(LoginDTO dto)
+        {
+            return await _userRepository.LoginAsync(dto.Email, dto.Password);
         }
     }
 }

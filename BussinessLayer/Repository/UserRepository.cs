@@ -22,5 +22,22 @@ namespace BussinessLayer.Repository
         {
             return await _context.Users.FirstOrDefaultAsync(e => e.Email == emil);
         }
+        public async Task<bool> LoginAsync(string email, string password)
+        {
+            var entity = await _context.Users
+            .Where(u => u.Email == email && u.Name == password)
+            .FirstOrDefaultAsync();
+
+            if (entity == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public Task<bool> LoginAsync(object email, string password)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

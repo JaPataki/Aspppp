@@ -17,3 +17,13 @@ namespace BussinessLayer.Interfaces.Services
         Task<List<Guid>> GetAllPublicIdAsync();
     }
 }
+namespace Common.DTO
+{
+    public class LoginDTO
+    {
+       
+        public required string Emil { get; set; }
+        public required string Password { get; set; }
+        public object Email { get; internal set; }
+    }
+}

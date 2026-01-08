@@ -5,10 +5,10 @@
 <table class="table">
     <thead>
         <td>Id</td>
-        <td>Naame</td>
+        <td>Name</td>
         <td>Email</td>
         <td>Edit</td>
-        <td>delete</td>
+        <td>Delete</td>
     </thead>
     <tbody>
         @foreach(var user in Model){
@@ -19,7 +19,7 @@
                         @user.Name
                     </a>
                 </td>
-                <td>@user.Emil</td>
+                <td>@user.Email</td>
                 <td>
                     <a href="@Url.Action("Update","Home",new{userPublicId=user.PublicId})"class="butto4">
                         Change
